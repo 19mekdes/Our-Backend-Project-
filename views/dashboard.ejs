@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('includes/head') %>
+    <body>
+      <%- include('includes/header') %>
+  <main>
+        <h2> Welcome to your dashboard</h2>
+        <ul>
+          <%posts.forEach(post => {%>
+            <li>
+              <a href="/post/<%= post.id %>"><%= post.title %></a>on<%=new Data(post.createdDate).getMonth() +1 %>/<%=new Date(post.createdDate).getDate() %>/<%= new Date(post.createdDate).getFullYear() %> 
+            </li>
+         <% })  %>
+        </ul>
+  </main>
+  <%- include('includes/footer') %>
+</body>
+</html>
